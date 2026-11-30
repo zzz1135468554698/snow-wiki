@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>雪地礼鱼 - 雪地百科</title>
+<meta name="description" content="雪地礼鱼（snowfield manners fish），别名礼鱼，属于理科，杂食性动物，外表为白色小鱼，水陆两栖，通人性，可作为观赏鱼和宠物鱼，不可食用。" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐟</text></svg>" />
+<meta name="theme-color" content="#1e6fd9" />
+<meta name="robots" content="index,follow" />
+<meta name="author" content="雪地百科" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="雪地百科" />
+<meta property="og:title" content="雪地礼鱼 - 雪地百科" />
+<meta property="og:description" content="雪地礼鱼（snowfield manners fish），别名礼鱼，属于理科，杂食性动物，外表为白色小鱼，水陆两栖，通人性，可作为观赏鱼和宠物鱼，不可食用。" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="雪地礼鱼 - 雪地百科" />
+<meta name="twitter:description" content="属于理科，杂食性动物，外表为白色小鱼，水陆两栖，通人性。可作为观赏鱼和宠物鱼，不可食用。" />
+<style>
+  :root{
+    --blue:#1e6fd9;
+    --blue-soft:#e8f1fd;
+    --text:#1f2329;
+    --text-2:#3b424c;
+    --text-3:#8a929e;
+    --line:#e6e8eb;
+    --bg:#f2f5f8;
+    --radius:12px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.8;color:var(--text);
+    background:var(--bg);
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  mark{background:#fff3b0;color:inherit;padding:0 2px;border-radius:3px;}
+
+  /* 顶栏 */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:1120px;margin:0 auto;padding:10px 20px;
+    display:flex;align-items:center;gap:16px;
+  }
+  .logo{font-size:18px;font-weight:700;color:var(--blue);text-decoration:none;letter-spacing:.5px;white-space:nowrap;}
+  .logo span{color:var(--text);}
+  .search{margin-left:auto;display:flex;align-items:center;gap:8px;}
+  .search input{
+    width:240px;padding:8px 16px;border-radius:999px;
+    border:1px solid #dfe3e8;background:#f7f9fb;
+    font-size:13px;outline:none;transition:.2s;
+  }
+  .search input:focus{
+    border-color:var(--blue);background:#fff;
+    box-shadow:0 0 0 3px rgba(30,111,217,.12);
+  }
+
+  .container{max-width:1120px;margin:0 auto;padding:20px;}
+
+  /* 面包屑与标题 */
+  .crumb{font-size:13px;color:var(--text-3);margin-bottom:10px;}
+  .crumb a{color:#5f6672;text-decoration:none;}
+  .crumb a:hover{color:var(--blue);}
+  h1{
+    margin:0 0 10px;font-size:34px;letter-spacing:1px;line-height:1.3;
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  }
+  h1 .sense{
+    font-size:13px;font-weight:400;color:#5f6672;letter-spacing:0;
+    background:#eef1f4;border-radius:6px;padding:3px 10px;
+  }
+  .tagline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+  .tag{font-size:12px;color:var(--blue);background:var(--blue-soft);padding:3px 10px;border-radius:999px;white-space:nowrap;}
+  .counter{margin-left:auto;font-size:12px;color:#a9b2bd;font-variant-numeric:tabular-nums;}
+
+  /* 摘要 */
+  .summary{
+    margin:0 0 22px;padding:14px 18px;
+    background:#fff;border-left:4px solid var(--blue);border-radius:0 10px 10px 0;
+    color:var(--text-2);box-shadow:0 1px 3px rgba(20,40,70,.06);
+  }
+
+  /* 布局 */
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start;}
+
+  /* 目录 */
+  .toc{background:#fff;border-radius:var(--radius);padding:16px 20px;margin-bottom:22px;box-shadow:0 1px 3px rgba(20,40,70,.06);}
+  .toc h3{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--text-3);letter-spacing:1px;}
+  .toc ol{
+    list-style:none;margin:0;padding:0;counter-reset:toc;
+    display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;
+  }
+  .toc li a{display:block;padding:4px 8px;border-radius:6px;font-size:14px;color:var(--text-2);text-decoration:none;transition:.15s;}
+  .toc li a::before{counter-increment:toc;content:counter(toc) ". ";color:#b6bfc9;}
+  .toc li a:hover{background:#f2f6fc;color:var(--blue);}
+  .toc li a.active{background:var(--blue-soft);color:var(--blue);font-weight:600;}
+
+  /* 正文 */
+  .article{background:#fff;border-radius:var(--radius);padding:8px 28px 28px;box-shadow:0 1px 3px rgba(20,40,70,.06);}
+  .article section{scroll-margin-top:80px;}
+  .article h2{margin:28px 0 12px;padding-left:12px;font-size:20px;line-height:1.4;border-left:4px solid var(--blue);}
+  .article p{margin:0 0 12px;color:var(--text-2);}
+  .article strong{color:var(--text);}
+
+  .refs{list-style:none;margin:0;padding:0;counter-reset:ref;}
+  .refs li{counter-increment:ref;padding:5px 0;font-size:13.5px;color:#5f6672;}
+  .refs li::before{content:"[" counter(ref) "] ";color:var(--blue);font-weight:600;}
+
+  /* 信息栏 */
+  .infobox{
+    position:sticky;top:76px;
+    background:#fff;border:1px solid #eef1f4;border-radius:var(--radius);
+    overflow:hidden;box-shadow:0 1px 3px rgba(20,40,70,.06);
+  }
+  .infobox-head{
+    padding:18px 16px 14px;text-align:center;
+    background:linear-gradient(160deg,#eaf3ff,#f8fbff);
+    border-bottom:1px solid #eef1f4;
+  }
+  .infobox-head svg{display:block;margin:0 auto 6px;}
+  .infobox-head h2{margin:0;font-size:18px;letter-spacing:1px;}
+  .infobox-head p{margin:2px 0 0;font-size:12px;color:var(--text-3);letter-spacing:.5px;}
+  .infobox dl{margin:0;padding:6px 0;}
+  .infobox .row{
+    display:grid;grid-template-columns:84px 1fr;gap:10px;
+    padding:9px 16px;font-size:13.5px;border-bottom:1px dashed #f0f2f5;
+  }
+  .infobox .row:last-child{border-bottom:none;}
+  .infobox dt{color:var(--text-3);}
+  .infobox dd{margin:0;color:var(--text);word-break:break-word;}
+
+  /* 小鱼动画 */
+  .fish-body{transform-origin:100px 60px;animation:swim 3.6s ease-in-out infinite;}
+  @keyframes swim{
+    0%,100%{transform:translateX(0) rotate(0deg);}
+    50%{transform:translateX(6px) rotate(-2.5deg);}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .fish-body{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* 提示与回顶 */
+  .toast{
+    position:fixed;left:50%;bottom:36px;transform:translate(-50%,20px);
+    background:rgba(31,35,41,.92);color:#fff;font-size:13px;
+    padding:9px 18px;border-radius:999px;opacity:0;pointer-events:none;
+    transition:.25s;z-index:99;white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+  .backtop{
+    position:fixed;right:24px;bottom:28px;width:42px;height:42px;
+    border:none;border-radius:50%;background:#fff;color:var(--blue);
+    font-size:18px;cursor:pointer;box-shadow:0 2px 10px rgba(20,40,70,.15);
+    opacity:0;pointer-events:none;transition:.25s;z-index:60;
+  }
+  .backtop.show{opacity:1;pointer-events:auto;}
+  .backtop:hover{background:var(--blue-soft);}
+
+  .footer{padding:24px 0 44px;text-align:center;font-size:12.5px;color:#a9b2bd;}
+
+  /* 响应式 */
+  @media (max-width:900px){
+    .layout{grid-template-columns:minmax(0,1fr);}
+    .infobox{position:static;order:-1;}
+    .toc ol{grid-template-columns:1fr;}
+    h1{font-size:26px;}
+    .article{padding:8px 18px 22px;}
+    .topbar-inner{padding:10px 14px;gap:10px;}
+    .search input{width:min(150px,42vw);}
+    .container{padding:16px 14px;}
+  }
+  @media (max-width:480px){
+    h1{font-size:22px;gap:8px;}
+    h1 .sense{font-size:12px;padding:2px 8px;}
+    .summary{font-size:14px;padding:12px 14px;}
+    .article{padding:4px 14px 18px;}
+    .article h2{font-size:17px;}
+    .toc{padding:12px 14px;}
+    .search input{width:120px;padding:6px 12px;}
+    .logo{font-size:16px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="#">雪地<span>百科</span></a>
+    <div class="search">
+      <input id="search-input" type="search" placeholder="搜索正文内容，回车定位" aria-label="搜索正文内容" />
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <nav class="crumb">
+    <a href="#">首页</a> <span>›</span> <a href="#">生物</a> <span>›</span> <span>雪地礼鱼</span>
+  </nav>
+
+  <h1>雪地礼鱼 <span class="sense">义项名：博主</span></h1>
+
+  <div class="tagline">
+    <span class="tag">博主</span>
+    <span class="tag">理科</span>
+    <span class="tag">杂食性</span>
+    <span class="tag">水陆两栖</span>
+    <span class="counter" id="char-count">0/800</span>
+  </div>
+
+  <p class="summary">
+    属于理科，杂食性动物，外表为白色小鱼，水陆两栖。通人性，行为轨迹和咸鱼高度重合，可作为观赏鱼和宠物鱼，不可食用。
+  </p>
+
+  <div class="layout">
+
+    <div class="main-col">
+      <nav class="toc" aria-label="目录">
+        <h3>目录</h3>
+        <ol id="toc-list"></ol>
+      </nav>
+
+      <article class="article" id="entry-body">
+
+        <section id="intro">
+          <h2>简介</h2>
+          <p>
+            <strong>雪地礼鱼</strong>（外文名：snowfield manners fish），别名<strong>礼鱼</strong>，是一位活跃于网络的博主。
+            属于理科，杂食性动物，外表为白色小鱼，水陆两栖。通人性，行为轨迹和咸鱼高度重合，
+            可作为观赏鱼和宠物鱼，不可食用。
+          </p>
+        </section>
+
+        <section id="science">
+          <h2>理科</h2>
+          <p>
+            雪地礼鱼在学科归属上属于理科。其思考方式、表达习惯与知识结构均偏向理科一路：
+            讲逻辑、看数据、重因果，遇到问题习惯先拆解、再下结论。
+          </p>
+        </section>
+
+        <section id="diet">
+          <h2>杂食性</h2>
+          <p>
+            雪地礼鱼为杂食性动物，食谱广泛，不挑食。有趣的内容可以吃，无趣的内容也能咽；
+            白天可以吃，深夜更可以吃。该习性使其在各种环境下都能维持稳定的生存状态。
+          </p>
+        </section>
+
+        <section id="salted">
+          <h2>咸鱼</h2>
+          <p>
+            雪地礼鱼的日常行为轨迹与咸鱼高度重合——能躺不坐，能坐不站；遇事第一反应是“再等等”，
+            第二反应是“算了吧”。该状态被称为“咸鱼模式”，可随时进入，但通常不会主动退出。
+          </p>
+        </section>
+
+        <section id="raise">
+          <h2>饲养与观赏</h2>
+          <p>
+            雪地礼鱼可作为观赏鱼和宠物鱼饲养。水陆两栖，对水质与环境要求不高，投喂随意；
+            偶尔换一次清水、给几个赞，即可维持基本活跃度。适合长期放置于屏幕一角，静默陪伴。
+          </p>
+        </section>
+
+        <section id="notice">
+          <h2>注意事项</h2>
+          <p>
+            <strong>不可食用。</strong>请勿以任何烹饪方式处理本品，包括但不限于清蒸、红烧、糖醋、香煎、刺身。
+            若已误食，请立即停止并自我反省。
+          </p>
+        </section>
+
+        <section id="ref">
+          <h2>参考资料</h2>
+          <ol class="refs">
+            <li>《雪地礼鱼》. 雪地百科. 2026-11-30.</li>
+            <li>用户贡献词条资料. 雪地百科词条编辑页.</li>
+          </ol>
+        </section>
+
+      </article>
+    </div>
+
+    <aside class="infobox" aria-label="信息栏">
+      <div class="infobox-head">
+        <svg viewBox="0 0 220 120" width="176" height="96" aria-hidden="true">
+          <g class="fish-body">
+            <path d="M150 60 L192 30 L182 60 L192 90 Z"
+                  fill="#ffffff" stroke="#c3d4e6" stroke-width="2.5" stroke-linejoin="round"/>
+            <ellipse cx="100" cy="60" rx="56" ry="36"
+                     fill="#ffffff" stroke="#c3d4e6" stroke-width="2.5"/>
+            <path d="M92 26 Q104 6 122 22"
+                  fill="#ffffff" stroke="#c3d4e6" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M96 94 Q108 108 124 96"
+                  fill="none" stroke="#c3d4e6" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M120 40 Q130 60 120 80"
+                  fill="none" stroke="#dce7f3" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="72" cy="52" r="7" fill="#2b323c"/>
+            <circle cx="74.5" cy="49.5" r="2.4" fill="#ffffff"/>
+            <circle cx="30" cy="34" r="4" fill="#dbeafe"/>
+            <circle cx="18" cy="20" r="2.5" fill="#e3edf9"/>
+          </g>
+        </svg>
+        <h2>雪地礼鱼</h2>
+        <p>snowfield manners fish</p>
+      </div>
+
+      <dl>
+        <div class="row"><dt>中文名</dt><dd>雪地礼鱼</dd></div>
+        <div class="row"><dt>外文名</dt><dd>snowfield manners fish</dd></div>
+        <div class="row"><dt>别名</dt><dd>礼鱼</dd></div>
+        <div class="row"><dt>义项名</dt><dd>博主</dd></div>
+        <div class="row"><dt>门类</dt><dd></dd></div>
+      </dl>
+    </aside>
+
+  </div>
+</main>
+
+<footer class="footer">
+  本词条内容由用户贡献，仅用于趣味展示 · 雪地百科
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="backtop" id="backtop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ========== 1. 信息栏：未填写内容的信息项自动隐藏 ========== */
+  document.querySelectorAll('.infobox .row').forEach(function (row) {
+    var dd = row.querySelector('dd');
+    if (!dd || !dd.textContent.trim()) row.remove();
+  });
+
+  /* ========== 2. 根据正文 h2 自动生成目录 ========== */
+  var tocList = document.getElementById('toc-list');
+  var sections = Array.prototype.slice.call(
+    document.querySelectorAll('#entry-body section[id]')
+  );
+
+  sections.forEach(function (sec) {
+    var heading = sec.querySelector('h2');
+    if (!heading) return;
+    var li = document.createElement('li');
+    var a = document.createElement('a');
+    a.href = '#' + sec.id;
+    a.textContent = heading.textContent.trim();
+    li.appendChild(a);
+    tocList.appendChild(li);
+  });
+
+  var tocLinks = Array.prototype.slice.call(tocList.querySelectorAll('a'));
+
+  /* ========== 3. 目录点击：平滑滚动 ========== */
+  tocList.addEventListener('click', function (e) {
+    var link = e.target.closest('a');
+    if (!link) return;
+    var target = document.querySelector(link.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    var top = target.getBoundingClientRect().top + window.pageYOffset - 76;
+    window.scrollTo({ top: top, behavior: 'smooth' });
+    history.replaceState(null, '', link.getAttribute('href'));
+  });
+
+  /* ========== 4. 滚动时高亮当前章节 ========== */
+  function highlightToc() {
+    if (!sections.length) return;
+    var current = sections[0];
+    sections.forEach(function (sec) {
+      if (sec.getBoundingClientRect().top - 100 <= 0) current = sec;
+    });
+    tocLinks.forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current.id);
+    });
+  }
+  window.addEventListener('scroll', highlightToc, { passive: true });
+  window.addEventListener('resize', highlightToc);
+  highlightToc();
+
+  /* ========== 5. 正文字数统计 ========== */
+  var bodyEl = document.getElementById('entry-body');
+  var counter = document.getElementById('char-count');
+  function updateCount() {
+    if (!bodyEl || !counter) return;
+    var plain = bodyEl.innerText.replace(/\s+/g, '');
+    counter.textContent = plain.length + '/800';
+  }
+  updateCount();
+
+  /* ========== 6. 站内搜索：高亮并定位 ========== */
+  var searchInput = document.getElementById('search-input');
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.remove('show');
+    }, 1800);
+  }
+
+  function clearMarks(root) {
+    root.querySelectorAll('mark').forEach(function (m) {
+      var parent = m.parentNode;
+      parent.replaceChild(document.createTextNode(m.textContent), m);
+      parent.normalize();
+    });
+  }
+
+  function highlightText(root, keyword) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var nodes = [];
+    while (walker.nextNode()) {
+      var n = walker.currentNode;
+      if (n.parentNode && n.parentNode.nodeName !== 'SCRIPT') nodes.push(n);
+    }
+    var count = 0;
+    nodes.forEach(function (node) {
+      var text = node.nodeValue;
+      var idx = text.indexOf(keyword);
+      if (idx === -1) return;
+      var frag = document.createDocumentFragment();
+      var last = 0, i;
+      while ((i = text.indexOf(keyword, last)) !== -1) {
+        frag.appendChild(document.createTextNode(text.slice(last, i)));
+        var mark = document.createElement('mark');
+        mark.textContent = keyword;
+        frag.appendChild(mark);
+        last = i + keyword.length;
+        count++;
+      }
+      frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+    return count;
+  }
+
+  searchInput.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    var kw = searchInput.value.trim();
+    if (!kw) {
+      clearMarks(bodyEl);
+      showToast('已清除高亮');
+      return;
+    }
+    clearMarks(bodyEl);
+    var count = highlightText(bodyEl, kw);
+    updateCount();
+    if (count > 0) {
+      var first = bodyEl.querySelector('mark');
+      var top = first.getBoundingClientRect().top + window.pageYOffset - 120;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+      showToast('找到 ' + count + ' 处「' + kw + '」');
+    } else {
+      showToast('正文中没有找到「' + kw + '」');
+    }
+  });
+
+  /* ========== 7. 回到顶部 ========== */
+  var backtop = document.getElementById('backtop');
+  window.addEventListener('scroll', function () {
+    backtop.classList.toggle('show', window.pageYOffset > 400);
+  }, { passive: true });
+  backtop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+
+</body>
+</html>
